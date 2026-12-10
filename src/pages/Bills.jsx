@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { useBills } from '../context/BillContext.jsx'
 import BillForm from '../components/BillForm.jsx'
 import WarrantyBadge from '../components/WarrantyBadge.jsx'
+import { Link } from 'react-router-dom'
+import { deleteServicesForBill } from '../utils/services.js'
+
 
 export default function Bills() {
   const { bills, addBill, updateBill, deleteBill } = useBills()
@@ -31,8 +34,11 @@ export default function Bills() {
   }
 
   function handleDelete(id) {
-    if (window.confirm('Delete this bill?')) deleteBill(id)
+  if (window.confirm('Delete this bill?')) {
+    deleteBill(id)
+    deleteServicesForBill(id)
   }
+}
 
   return (
     <div>
@@ -73,6 +79,7 @@ export default function Bills() {
                 <WarrantyBadge date={b.warrantyExpiry} />
               </div>
               <div className="card-actions">
+                <Link className="btn-link" to={'/bills/' + b.id}>Details</Link>
                 <button onClick={() => handleEdit(b)}>Edit</button>
                 <button className="danger" onClick={() => handleDelete(b.id)}>
                   Delete

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useBills } from '../context/BillContext.jsx'
 import { daysLeft, warrantyStatus } from '../utils/warranty.js'
 import WarrantyBadge from '../components/WarrantyBadge.jsx'
+import AnnouncementBanner from '../components/AnnouncementBanner.jsx'
 
 function percentLeft(bill) {
   const start = new Date(bill.purchaseDate + 'T00:00:00')
@@ -34,6 +35,7 @@ export default function Dashboard() {
   return (
     <div>
       <h2>Welcome, {user.name} 👋</h2>
+      <AnnouncementBanner />
 
       <div className="stat-grid">
         <div className="stat-card">

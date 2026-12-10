@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 
-export default function Sidebar({ theme, toggleTheme }) {
+export default function Sidebar({ theme, toggleTheme, links, title }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
@@ -14,12 +14,15 @@ export default function Sidebar({ theme, toggleTheme }) {
     <aside className="sidebar">
       <div className="brand">
         <span>🛡️</span>
-        <h3>Bill Safe</h3>
+        <h3>{title}</h3>
       </div>
 
       <nav className="side-links">
-        <NavLink to="/dashboard">🏠 Dashboard</NavLink>
-        <NavLink to="/bills">🧾 Bills</NavLink>
+        {links.map((l) => (
+          <NavLink key={l.to} to={l.to} end={l.to === '/admin'}>
+            {l.label}
+          </NavLink>
+        ))}
       </nav>
 
       <div className="side-bottom">

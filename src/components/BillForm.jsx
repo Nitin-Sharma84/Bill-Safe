@@ -1,17 +1,18 @@
 import { useState } from 'react'
+import { getCategories } from '../utils/categories.js'
 
-const categories = ['Electronics', 'Grocery', 'Clothing', 'Medical', 'Home', 'Other']
 
 const empty = {
   title: '',
   amount: '',
-  category: 'Electronics',
+  category: '',
   shop: '',
   purchaseDate: '',
   warrantyExpiry: '',
 }
 
 export default function BillForm({ initial, onSave, onCancel }) {
+  const categories = getCategories()
   const [form, setForm] = useState(initial || empty)
 
   function handleChange(e) {
@@ -41,7 +42,8 @@ export default function BillForm({ initial, onSave, onCancel }) {
         onChange={handleChange}
         required
       />
-      <select name="category" value={form.category} onChange={handleChange}>
+      <select name="category" value={form.category} onChange={handleChange} required>
+        <option value="">Select category</option>
         {categories.map((c) => (
           <option key={c} value={c}>{c}</option>
         ))}

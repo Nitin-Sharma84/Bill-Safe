@@ -12,7 +12,7 @@ export default function Login() {
   function handleSubmit(e) {
     e.preventDefault()
     const result = login(email, password)
-    if (result.ok) navigate('/dashboard')
+    if (result.ok) navigate(result.role === 'admin' ? '/admin' : '/dashboard')
     else setError(result.error)
   }
 
