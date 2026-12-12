@@ -5,6 +5,9 @@ import {
   toggleBlock,
   deleteUser,
 } from '../utils/userStore.js'
+import ConfirmModal from '../components/ConfirmModal.jsx'
+
+
 
 function loadUsers() {
   return getUsers().filter((u) => u.role !== 'admin')
@@ -14,6 +17,7 @@ export default function AdminUsers() {
   const [users, setUsers] = useState(loadUsers)
   const [search, setSearch] = useState('')
   const bills = getAllBills()
+  const [deleteTarget, setDeleteTarget] = useState(null)
 
   function handleBlock(id) {
     toggleBlock(id)
@@ -21,10 +25,13 @@ export default function AdminUsers() {
   }
 
   function handleDelete(id) {
-    if (window.confirm('Delete this user and all their bills?')) {
-      deleteUser(id)
-      setUsers(loadUsers())
-    }
+    setDeleteTarget(id)
+  }
+
+  function confirmDelete() {
+    deleteUser(deleteTarget)
+    setUsers(loadUsers())
+    setDeleteTarget(null)
   }
 
   const filtered = users.filter((u) =>
@@ -33,6 +40,14 @@ export default function AdminUsers() {
 
   return (
     <div>
+      {deleteTarget && (
+        <ConfirmModal
+          title="Delete user?"
+          message="This user and all their bills will be deleted permanently."
+          onConfirm={confirmDelete}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
       <h2>Manage Users</h2>
 
       <input

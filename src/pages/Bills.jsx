@@ -6,12 +6,16 @@ import { Link } from 'react-router-dom'
 import { deleteServicesForBill } from '../utils/services.js'
 import { getSampleBills } from '../utils/sampleData.js'
 import { downloadBillsCsv } from '../utils/exportCsv.js'
+import ConfirmModal from '../components/ConfirmModal.jsx'
+
+
 
 export default function Bills() {
   const { bills, addBill, addMany, updateBill, deleteBill } = useBills()
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState(null)
   const [search, setSearch] = useState('')
+  const [deleteTarget, setDeleteTarget] = useState(null)
 
   const filtered = bills.filter((b) =>
     (b.title + ' ' + b.shop).toLowerCase().includes(search.toLowerCase())
@@ -35,14 +39,25 @@ export default function Bills() {
   }
 
   function handleDelete(id) {
-    if (window.confirm('Delete this bill?')) {
-      deleteBill(id)
-      deleteServicesForBill(id)
-    }
+    setDeleteTarget(id)
+  }
+
+  function confirmDelete() {
+    deleteBill(deleteTarget)
+    deleteServicesForBill(deleteTarget)
+    setDeleteTarget(null)
   }
 
   return (
     <div>
+      {deleteTarget && (
+        <ConfirmModal
+          title="Delete bill?"
+          message="This bill and its service records will be deleted permanently."
+          onConfirm={confirmDelete}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
       <div className="bills-header">
         <h2>My Bills</h2>
         <div className="card-actions">
