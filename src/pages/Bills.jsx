@@ -49,11 +49,11 @@ export default function Bills() {
           <button className="secondary" onClick={() => downloadBillsCsv(bills)}>
             Export CSV
           </button>
-          <button onClick={() => setShowForm(true)}>+ Add Bill</button>
+          <button onClick={() => { setEditing(null); setShowForm(true) }}>+ Add Bill</button>
         </div>
       </div>
 
-      {showForm && (
+      {showForm && !editing && (
         <BillForm
           key={editing ? editing.id : 'new'}
           initial={editing}
@@ -78,26 +78,35 @@ export default function Bills() {
         </div>
       ) : (
         <div className="bill-list">
-          {filtered.map((b) => (
-            <div className="bill-card" key={b.id}>
-              <div>
-                <h4>{b.title}</h4>
-                <p>
-                  ₹{b.amount} | {b.category}
-                  {b.shop && ` | ${b.shop}`}
-                </p>
-                <p>Purchased: {b.purchaseDate}</p>
-                <WarrantyBadge date={b.warrantyExpiry} />
+          {filtered.map((b) =>
+            editing && editing.id === b.id ? (
+              <BillForm
+                key={b.id}
+                initial={editing}
+                onSave={handleSave}
+                onCancel={handleCancel}
+              />
+            ) : (
+              <div className="bill-card" key={b.id}>
+                <div>
+                  <h4>{b.title}</h4>
+                  <p>
+                    ₹{b.amount} | {b.category}
+                    {b.shop && ` | ${b.shop}`}
+                  </p>
+                  <p>Purchased: {b.purchaseDate}</p>
+                  <WarrantyBadge date={b.warrantyExpiry} />
+                </div>
+                <div className="card-actions">
+                  <Link className="btn-link" to={'/bills/' + b.id}>Details</Link>
+                  <button onClick={() => handleEdit(b)}>Edit</button>
+                  <button className="danger" onClick={() => handleDelete(b.id)}>
+                    Delete
+                  </button>
+                </div>
               </div>
-              <div className="card-actions">
-                <Link className="btn-link" to={'/bills/' + b.id}>Details</Link>
-                <button onClick={() => handleEdit(b)}>Edit</button>
-                <button className="danger" onClick={() => handleDelete(b.id)}>
-                  Delete
-                </button>
-              </div>
-            </div>
-          ))}
+            )
+          )}
         </div>
       )}
     </div>
