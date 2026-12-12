@@ -35,8 +35,14 @@ export function BillProvider({ children }) {
     save(allBills.filter((b) => b.id !== id))
   }
 
+  function addMany(list) {
+  const stamp = Date.now()
+  const items = list.map((b, i) => ({ ...b, id: stamp + i, userId: user.id }))
+  save([...allBills, ...items])
+}
+
   return (
-    <BillContext.Provider value={{ bills, addBill, updateBill, deleteBill }}>
+    <BillContext.Provider value={{ bills, addBill, addMany, updateBill, deleteBill }}>
       {children}
     </BillContext.Provider>
   )
